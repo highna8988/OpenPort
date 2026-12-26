@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>OpenPort • Operations</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #eff4f7;
+      color: #102f46;
+      font:
+        15px system-ui,
+        sans-serif;
+    }
+    header {
+      background: #092c43;
+      color: white;
+    }
+    main,
+    .wrap {
+      max-width: 1120px;
+      margin: auto;
+      padding: 22px 4%;
+    }
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    strong {
+      font-size: 23px;
+      letter-spacing: -1px;
+    }
+    strong span {
+      color: #62dfd0;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      border-radius: 9px;
+      padding: 10px 13px;
+      border: 1px solid #d5e1e6;
+      background: white;
+      color: inherit;
+      min-width: 0;
+    }
+    button {
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      filter: brightness(0.94);
+    }
+    .primary,
+    button.active {
+      background: #006e69;
+      color: white;
+      border-color: #006e69;
+    }
+    header button {
+      background: #153e56;
+      border-color: #416074;
+    }
+    h1 {
+      letter-spacing: -1px;
+      margin: 6px 0 16px;
+      font-size: 30px;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 6px 0;
+    }
+    small,
+    label,
+    footer {
+      color: #506d80;
+      font-size: 13px;
+    }
+    header small {
+      color: #b8dce4;
+    }
+    section,
+    article,
+    dialog {
+      background: white;
+      border-radius: 15px;
+      border: 1px solid #dde7eb;
+      padding: 20px;
+      margin: 0 0 18px;
+    }
+    #metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    b {
+      display: block;
+      font-size: 26px;
+      margin: 7px 0;
+    }
+    nav {
+      justify-content: start;
+      margin-bottom: 15px;
+      gap: 6px;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      white-space: nowrap;
+      text-align: left;
+    }
+    td,
+    th {
+      padding: 13px 9px;
+      border-bottom: 1px solid #ecf0f4;
+    }
+    th {
+      font-size: 12px;
+      color: #527082;
+    }
+    td:last-child {
+      text-align: right;
+    }
+    mark {
+      background: #def7f2;
+      color: #006c64;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+    .warn {
+      background: #fff1db;
+      color: #924900;
+    }
+    dialog {
+      margin: auto;
+      width: min(420px, 94vw);
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #07263988;
+    }
+    label {
+      display: grid;
+      gap: 5px;
+      margin: 14px 0;
+    }
+    input,
+    select {
+      width: 100%;
+      color: #14354b;
+      font-size: 16px;
+    }
+    #find {
+      max-width: 210px;
+    }
+    #remove {
+      color: #af3333;
+    }
+    footer {
+      line-height: 1.7;
+    }
+    .bar {
+      display: grid;
+      grid-template-columns: 85px 1fr 90px;
+      gap: 12px;
+      align-items: center;
+      margin-top: 13px;
+      font-size: 14px;
+    }
+    .bar div {
+      background: #edf4f6;
+      border-radius: 4px;
+    }
+    .bar i {
+      display: block;
+      background: #099b91;
+      height: 13px;
+      border-radius: 4px;
+    }
+    .bar span {
+      text-align: right;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 650;
+    }
+    details {
+      margin: 15px 0;
+    }
+    #notice {
+      color: #9d301d;
+    }
+    @media (max-width: 720px) {
+      #metrics {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin: 12px 0;
+      }
+      article {
+        margin: 0;
+        padding: 12px;
+      }
+      section {
+        padding: 13px;
+      }
+      b {
+        font-size: 21px;
+      }
+      nav button {
+        padding: 9px;
+      }
+      #find {
+        max-width: none;
+      }
+      header small {
+        display: none;
+      }
+      .bar {
+        gap: 5px;
+      }
+      h1 {
+        font-size: 26px;
+        margin: 0;
+      }
+      .wrap {
+        padding-block: 15px;
+      }
+    }
+    @media print {
+      button,
+      nav,
+      input,
+      details,
+      dialog {
+        display: none !important;
+      }
+      header {
+        color: #123;
+        background: white;
+      }
+      .scroll {
+        overflow: visible;
+      }
+      td,
+      th {
+        white-space: normal;
+        padding: 5px;
+      }
+      section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+  <header>
+    <div class="wrap row">
+      <strong>⚓ Open<span>Port</span></strong
+      ><small>PORT OPERATIONS　 /　 v0.1.0</small
+      ><button id="switcher"></button>
+    </div>
+  </header>
+  <main>
+    <div class="row">
+      <h1>Operations overview</h1>
+      <mark id="mode"></mark>
+    </div>
+    <p id="notice" role="alert"></p>
+    <div id="metrics"></div>
+    <section>
+      <div class="row">
+        <h2>Fuel by equipment</h2>
+        <small>All entries · litres issued</small>
+      </div>
+      <div id="bars"></div>
+    </section>
+    <nav></nav>
+    <section>
+      <div class="row">
+        <h2 id="title"></h2>
+        <input
+          type="search"
+          id="find"
+          placeholder="Search records"
+          aria-label="Search records"
+        /><button class="primary" id="add">+ Add record</button>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <br />
+      <div class="row">
+        <small id="count"></small>
+        <div>
+          <button id="csv">Export CSV</button>
+          <button onclick="window.print()">Print report</button>
+        </div>
+      </div>
+    </section>
+    <footer>
+      Saved in this browser only • No account sync • Use fictional or
+      non-sensitive data.
+      <details>
+        <summary>How to use OpenPort</summary>
+        Start with the fictional demo. Switch to My records for a separate blank
+        workspace. Add equipment first, then record fuel issues and service
+        tasks using its ID. Close a task by editing its status. Fleet status is
+        updated manually. Use Maldives local time (UTC+5) for both vessel
+        timestamps. Turnaround runs from arrival to departure. In-port calls are
+        excluded from the average. Summary figures include the entire workspace.
+        Search filters the current table and CSV only. Scroll tables sideways
+        for Edit. Export each tab before clearing browser data. CSV files are
+        reports, not restorable backups.
+      </details>
+      OpenPort · MIT License · Independent community project
+    </footer>
+  </main>
+  <dialog>
+    <form>
+      <h2 id="heading"></h2>
+      <div id="fields"></div>
+      <p id="error" role="alert" style="color: #ac3227"></p>
+      <div class="row">
+        <button type="button" id="remove">Delete</button
+        ><button type="button" id="cancel">Cancel</button
+        ><button class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    "use strict";
+    // Field definitions drive the editor and table.
+    const schema = {
+      Fleet: [
+        ["ID"],
+        ["Equipment"],
+        ["Status", ["Available", "Working", "Grounded"]],
+      ],
+      Fuel: [
+        ["Date", "date"],
+        ["ID", "asset"],
+        ["Litres", "number"],
+      ],
+      Maintenance: [
+        ["Due", "date"],
+        ["ID", "asset"],
+        ["Task"],
+        ["Status", ["Open", "Complete"]],
+      ],
+      Vessels: [
+        ["Voyage"],
+        ["Vessel"],
+        ["Arrival", "datetime-local"],
+        ["Departure", "datetime-local", true],
+      ],
+    };
+    const example = {
+      Fleet: [
+        ["RS-01", "Reach stacker", "Working"],
+        ["TT-02", "Terminal tractor", "Available"],
+        ["FL-03", "Forklift", "Grounded"],
+        ["EH-04", "Empty handler", "Working"],
+      ],
+      Fuel: [
+        ["2026-12-24", "RS-01", "132.50"],
+        ["2026-12-23", "TT-02", "85"],
+        ["2026-12-22", "EH-04", "120"],
+        ["2026-12-21", "RS-01", "45.25"],
+      ],
+      Maintenance: [
+        ["2026-12-26", "FL-03", "Check hydraulic leak", "Open"],
+        ["2026-12-29", "TT-02", "Scheduled service", "Open"],
+        ["2026-12-21", "EH-04", "Replace filter", "Complete"],
+      ],
+      Vessels: [
+        ["P104", "Coral Pine", "2026-12-24T06:30", ""],
+        ["P103", "Lagoon Heron", "2026-12-22T21:10", "2026-12-23T05:40"],
+        ["P102", "Island Fern", "2026-12-21T03:00", "2026-12-21T15:30"],
+      ],
+    };
+    const $ = (s) => document.querySelector(s),
+      tabs = Object.keys(schema),
+      node = (tag, t) => {
+        let e = document.createElement(tag);
+        e.textContent = t;
+        return e;
+      };
+    let demo = true,
+      db,
+      tab = "Fleet",
+      idx,
+      visible;
+    const key = () => "openport.v1." + (demo ? "demo" : "local");
+    function load() {
+      let saved;
+      try {
+        saved = localStorage.getItem(key());
+      } catch {
+        $("#notice").textContent =
+          "Storage unavailable. Changes cannot be saved.";
+      }
+      db = saved
+        ? JSON.parse(saved)
+        : demo
+          ? structuredClone(example)
+          : Object.fromEntries(tabs.map((t) => [t, []]));
+      $("#find").value = "";
+      render();
+    }
+    function commit(next) {
+      try {
+        localStorage.setItem(key(), JSON.stringify(next));
+      } catch {
+        return fail("Storage unavailable or full. Changes were not saved.");
+      }
+      db = next;
+      $("dialog").close();
+      render();
+    }
+    const hours = (r) =>
+      r[3]
+        ? (Date.parse(r[3] + ":00+05:00") - Date.parse(r[2] + ":00+05:00")) /
+          3600000
+        : null;
+    const fmt = (n) =>
+      n.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+    function render() {
+      $("#mode").textContent = demo ? "Fictional demo" : "My records";
+      $("#switcher").textContent = demo ? "Use my records →" : "View demo";
+      let finished = db.Vessels.map(hours).filter((n) => n !== null),
+        fuel = new Map();
+      for (let [, id, l] of db.Fuel)
+        fuel.set(id, (fuel.get(id) || 0) + Math.round(+l * 100));
+      let down = db.Fleet.filter((r) => r[2] === "Grounded").length;
+      $("#metrics").replaceChildren();
+      for (let [title, value, detail] of [
+        [
+          "Fleet in service",
+          db.Fleet.length - down + " / " + db.Fleet.length,
+          down + " grounded",
+        ],
+        [
+          "Fuel issued",
+          fmt([...fuel.values()].reduce((a, b) => a + b, 0) / 100) + " L",
+          db.Fuel.length + " issues",
+        ],
+        [
+          "Open tasks",
+          db.Maintenance.filter((r) => r[3] === "Open").length,
+          "Maintenance",
+        ],
+        [
+          "Avg. turnaround",
+          finished.length
+            ? fmt(finished.reduce((a, b) => a + b, 0) / finished.length) + " h"
+            : "—",
+          finished.length + " completed calls",
+        ],
+      ]) {
+        let card = node("article", "");
+        card.append(
+          node("small", title),
+          node("b", value),
+          node("small", detail),
+        );
+        $("#metrics").append(card);
+      }
+      $("#bars").replaceChildren();
+      let sorted = [...fuel].sort((a, b) => b[1] - a[1]);
+      if (!sorted.length)
+        $("#bars").append(
+          node("small", "Add a fuel issue to see the breakdown."),
+        );
+      for (let [id, v] of sorted) {
+        let row = node("div", id),
+          track = node("div", ""),
+          bar = node("i", "");
+        row.className = "bar";
+        bar.style.width = (v / sorted[0][1]) * 100 + "%";
+        track.append(bar);
+        row.append(track, node("span", fmt(v / 100)));
+        $("#bars").append(row);
+      }
+      $("nav").replaceChildren();
+      for (let t of tabs) {
+        let btn = node("button", t);
+        if (t === tab) btn.className = "active";
+        btn.onclick = () => {
+          tab = t;
+          $("#find").value = "";
+          render();
+        };
+        $("nav").append(btn);
+      }
+      $("#title").textContent = tab;
+      table();
+    }
+    function table() {
+      let head = schema[tab].map((f) => f[0]);
+      if (tab === "Vessels") head.push("Hours");
+      let tr = node("tr", "");
+      for (let h of [...head, ""]) tr.append(node("th", h));
+      $("thead").replaceChildren(tr);
+      $("tbody").replaceChildren();
+      visible = [head];
+      db[tab].forEach((r, i) => {
+        if (
+          !r
+            .join(" ")
+            .toLowerCase()
+            .includes($("#find").value.trim().toLowerCase())
+        )
+          return;
+        let values = [...r];
+        if (tab === "Vessels")
+          values.push(r[3] ? hours(r).toFixed(2) : "In port");
+        visible.push(values);
+        let row = node("tr", ""),
+          edit = node("button", "Edit");
+        edit.onclick = () => openEditor(i);
+        let action = node("td", "");
+        action.append(edit);
+        row.append(action);
+        values.forEach((v, j) => {
+          let cell = node("td", v.replace(/^(\d{4}-\d\d-\d\d)T/, "$1 "));
+          if (head[j] === "Status") {
+            let pill = node("mark", v);
+            if (["Grounded", "Open"].includes(v)) pill.className = "warn";
+            cell.replaceChildren(pill);
+          }
+          row.append(cell);
+        });
+        $("tbody").append(row);
+      });
+      tr.prepend(node("th", ""));
+      tr.lastChild.remove();
+      $("#count").textContent =
+        visible.length - 1 + " of " + db[tab].length + " records";
+      $("#csv").disabled = visible.length === 1;
+    }
+    const fail = (t) => ($("#error").textContent = t);
+    function openEditor(i) {
+      if (["Fuel", "Maintenance"].includes(tab) && !db.Fleet.length)
+        return alert("Add equipment in Fleet first.");
+      idx = i;
+      fail("");
+      $("#heading").textContent = (i < 0 ? "Add" : "Edit") + " · " + tab;
+      $("#remove").hidden = i < 0;
+      $("#fields").replaceChildren();
+      schema[tab].forEach(([label, type, optional], j) => {
+        if (type === "asset") type = db.Fleet.map((r) => r[0]);
+        let wrap = node("label", label + (optional ? " (optional)" : "")),
+          input = document.createElement(
+            Array.isArray(type) ? "select" : "input",
+          );
+        if (Array.isArray(type))
+          type.forEach((v) => input.add(new Option(v, v)));
+        else {
+          input.type = type || "text";
+          input.maxLength = label === "ID" ? 12 : 80;
+          if (type === "number") {
+            input.min = "0.01";
+            input.step = "0.01";
+            input.max = "9999999";
+          }
+        }
+        input.required = !optional;
+        if (i >= 0) input.value = db[tab][i][j];
+        wrap.append(input);
+        $("#fields").append(wrap);
+      });
+      $("dialog").showModal();
+    }
+    $("form").onsubmit = (e) => {
+      e.preventDefault();
+      let r = [...$("#fields").children].map((w) => w.lastChild.value.trim()),
+        next = structuredClone(db);
+      if (r.some((v, j) => !v && !schema[tab][j][2]))
+        return fail("Fill all required fields.");
+      if (["Fleet", "Vessels"].includes(tab)) {
+        r[0] = r[0].toUpperCase();
+        if (!/^[A-Z0-9][A-Z0-9._/-]*$/.test(r[0]))
+          return fail(
+            "Use letters, digits and . _ / - only. Start with a letter or digit.",
+          );
+        if (db[tab].some((v, i) => i !== idx && v[0] === r[0]))
+          return fail("That identifier already exists.");
+      }
+      if (tab === "Vessels" && r[3] && !(hours(r) > 0))
+        return fail("Departure must follow arrival.");
+      if (tab === "Fleet" && idx >= 0)
+        for (let a of [...next.Fuel, ...next.Maintenance])
+          if (a[1] === db.Fleet[idx][0]) a[1] = r[0];
+      if (idx < 0) next[tab].unshift(r);
+      else next[tab][idx] = r;
+      $("#find").value = "";
+      commit(next);
+    };
+    $("#remove").onclick = () => {
+      if (
+        tab === "Fleet" &&
+        [...db.Fuel, ...db.Maintenance].some((r) => r[1] === db.Fleet[idx][0])
+      )
+        return fail(
+          "This equipment has fuel or maintenance records. Remove or reassign those first.",
+        );
+      if (confirm("Permanently delete this record?")) {
+        let next = structuredClone(db);
+        next[tab].splice(idx, 1);
+        commit(next);
+      }
+    };
+    $("#csv").onclick = () => {
+      const quote = (v) =>
+        '"' + (/^[=+@-]/.test(v) ? "'" : "") + v.replaceAll('"', '""') + '"';
+      let link = node("a", "");
+      link.href = URL.createObjectURL(
+        new Blob(
+          ["\uFEFF" + visible.map((r) => r.map(quote).join(",")).join("\r\n")],
+          { type: "text/csv;charset=utf-8" },
+        ),
+      );
+      link.download = "OpenPort-" + (demo ? "demo-" : "") + tab + ".csv";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+    };
+    $("#cancel").onclick = () => $("dialog").close();
+    $("#switcher").onclick = () => {
+      demo = !demo;
+      tab = "Fleet";
+      load();
+    };
+    $("#find").oninput = table;
+    $("#add").onclick = () => openEditor(-1);
+    try {
+      demo = localStorage.getItem("openport.v1.local") === null;
+    } catch {}
+    load();
+  </script>
+</html>
